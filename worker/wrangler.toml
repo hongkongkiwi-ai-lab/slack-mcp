@@ -1,0 +1,10 @@
+name = "slack-mcp-worker"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-04-01"
+
+[build]
+command = "sh ./build.sh"
+
+[vars]
+SLACK_API_BASE_URL = "https://slack.com/api"
+SLACK_MCP_ADD_MESSAGE_TOOL = "false"

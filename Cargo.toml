@@ -1,0 +1,58 @@
+[package]
+name = "slack-mcp"
+version = "1.0.0"
+edition = "2024"
+description = "Pure-Rust + WASM Model Context Protocol (MCP) server for Slack (stdio, Streamable HTTP, and Cloudflare Workers)"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/hongkongkiwi-ai-lab/slack-mcp"
+keywords = ["slack", "mcp", "model-context-protocol", "wasm", "chat"]
+categories = ["command-line-utilities", "web-programming"]
+
+[[bin]]
+name = "slack-mcp"
+path = "src/main.rs"
+required-features = ["native"]
+
+[lib]
+name = "slack_mcp"
+path = "src/lib.rs"
+
+[features]
+default = ["native"]
+native = [
+    "dep:rmcp",
+    "dep:axum",
+    "dep:clap",
+    "dep:dotenvy",
+    "dep:reqwest",
+    "dep:tokio",
+    "dep:tracing-subscriber",
+]
+wasm = []
+
+[dependencies]
+async-trait = "0.1"
+rmcp = { version = "1.1", features = ["server", "macros", "transport-io", "transport-streamable-http-server"], optional = true }
+axum = { version = "0.8", features = ["macros"], optional = true }
+clap = { version = "4", features = ["derive", "env"], optional = true }
+dotenvy = { version = "0.15", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "socks"], optional = true }
+schemars = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"], optional = true }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"], optional = true }
+url = "2"
+web-time = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
